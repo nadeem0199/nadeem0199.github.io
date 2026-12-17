@@ -1,4 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Sticky Header Backdrop on Scroll
+    const mainHeader = document.getElementById('main-header');
+    if (mainHeader) {
+        const updateHeaderBackdrop = () => {
+            if (window.scrollY > 24) {
+                mainHeader.classList.add('bg-background/80', 'backdrop-blur-md', 'border-b', 'border-border/50', 'shadow-sm');
+            } else {
+                mainHeader.classList.remove('bg-background/80', 'backdrop-blur-md', 'border-b', 'border-border/50', 'shadow-sm');
+            }
+        };
+        updateHeaderBackdrop();
+        window.addEventListener('scroll', updateHeaderBackdrop, { passive: true });
+    }
+
     // Theme Toggling Logic
     const themeToggleBtn = document.getElementById('theme-toggle');
     const htmlElement = document.documentElement;
