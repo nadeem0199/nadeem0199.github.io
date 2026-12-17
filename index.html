@@ -162,14 +162,18 @@
         <div class="absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[120px]">
         </div>
 
-        <!-- Floating Code Elements -->
-        <div class="absolute top-[20%] left-[10%] font-mono text-6xl text-accent/5 animate-float select-none font-bold">
+        <!-- Floating Code Elements (hidden on mobile to preserve text readability) -->
+        <div aria-hidden="true"
+            class="hidden md:block absolute top-[20%] left-[10%] font-mono text-6xl text-accent/5 animate-float select-none font-bold">
             { }</div>
-        <div class="absolute bottom-[30%] right-[10%] font-mono text-8xl text-purple-500/5 animate-float select-none font-bold"
+        <div aria-hidden="true"
+            class="hidden md:block absolute bottom-[30%] right-[10%] font-mono text-8xl text-purple-500/5 animate-float select-none font-bold"
             style="animation-delay: 2s;">&lt;/&gt;</div>
-        <div class="absolute top-[40%] right-[20%] font-mono text-4xl text-blue-500/5 animate-float select-none"
+        <div aria-hidden="true"
+            class="hidden md:block absolute top-[40%] right-[20%] font-mono text-4xl text-blue-500/5 animate-float select-none"
             style="animation-delay: 1s;">function()</div>
-        <div class="absolute bottom-[20%] left-[20%] font-mono text-4xl text-green-500/5 animate-float select-none"
+        <div aria-hidden="true"
+            class="hidden md:block absolute bottom-[20%] left-[20%] font-mono text-4xl text-green-500/5 animate-float select-none"
             style="animation-delay: 3s;">$ sudo</div>
     </div>
 
