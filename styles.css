@@ -22,3 +22,29 @@ body {
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
 }
+
+.serif-italic {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+}
+
+/* Lightbox dialog */
+dialog#project-lightbox::backdrop {
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

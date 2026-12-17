@@ -314,4 +314,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('typewriter-1')) {
         terminalSequence();
     }
+
+    // Project Screenshot Lightbox (<dialog>)
+    const lightbox = document.getElementById('project-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    if (lightbox && lightboxImg && lightboxCaption) {
+        document.querySelectorAll('[data-lightbox-src]').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                lightboxImg.src = trigger.getAttribute('data-lightbox-src');
+                lightboxImg.alt = trigger.getAttribute('data-lightbox-alt') || '';
+                lightboxCaption.textContent = trigger.getAttribute('data-lightbox-caption') || '';
+                lightbox.showModal();
+            });
+        });
+
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', () => lightbox.close());
+        }
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.close();
+            }
+        });
+    }
 });
