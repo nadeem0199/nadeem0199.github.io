@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-GB" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Muhammad Nadeem - Senior Software Engineer & Backend Architect Resume / CV. ">
+    <meta name="description" content="Muhammad Nadeem: Senior Software Engineer &amp; Backend Architect Resume / CV.">
     <meta name="author" content="Muhammad Nadeem">
     <title>Muhammad Nadeem | Curriculum Vitae</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
 
     <!-- Immediate Theme Check to prevent FOUC -->
     <script>
@@ -28,6 +29,7 @@
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
@@ -100,70 +102,66 @@
 <body class="selection:bg-red-600 selection:text-white">
 
     <!-- Screen Ambient Background (Hidden in Print) -->
-    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden no-print">
-        <canvas id="matrix-rain" class="absolute inset-0 w-full h-full opacity-10 dark:opacity-20"></canvas>
-        <canvas id="code-sprinkles" class="absolute inset-0 w-full h-full opacity-25 dark:opacity-35"></canvas>
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden no-print" aria-hidden="true">
+        <div class="absolute inset-0 bg-arch-grid opacity-70"></div>
         <div
-            class="ambient-glow absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-red-600/10 dark:bg-red-600/15 rounded-full blur-[130px]">
-        </div>
-        <div
-            class="ambient-glow absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] bg-blue-600/5 dark:bg-red-900/10 rounded-full blur-[140px]">
+            class="ambient-glow absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-red-600/10 via-purple-500/5 to-transparent rounded-full blur-[120px]">
         </div>
     </div>
 
     <!-- Screen Top Action Bar (Hidden in Print) -->
     <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-3 transition-all duration-300 no-print" id="top-nav">
         <div
-            class="max-w-5xl mx-auto flex items-center justify-between bg-white/85 dark:bg-gray-900/85 backdrop-blur-md px-4 sm:px-6 py-2.5 rounded-full border border-gray-200 dark:border-gray-800 shadow-lg shadow-black/5">
+            class="max-w-5xl mx-auto flex items-center justify-between bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md px-4 sm:px-6 py-2.5 rounded-full border border-zinc-200/80 dark:border-zinc-800 shadow-lg shadow-black/5">
 
             <!-- Left: Logo & Back Link -->
             <div class="flex items-center gap-3">
                 <a href="index.html"
-                    class="flex items-center gap-2 text-gray-900 dark:text-white font-bold text-sm hover:opacity-80 transition-opacity">
+                    class="flex items-center gap-2 text-zinc-900 dark:text-white font-bold text-sm hover:opacity-80 transition-opacity">
                     <img src="img/logo-dark.png" class="h-7 w-auto object-contain block dark:hidden" alt="M. Nadeem">
                     <img src="img/logo.png" class="h-7 w-auto object-contain hidden dark:block" alt="M. Nadeem">
-                    <span class="hidden sm:inline-block font-mono text-xs text-gray-500 dark:text-gray-400">/
+                    <span class="hidden sm:inline-block font-mono text-xs text-zinc-500 dark:text-zinc-400">/
                         portfolio</span>
                 </a>
             </div>
 
             <!-- Center: Navigation Links -->
             <nav
-                class="hidden md:flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-full text-xs font-medium">
+                class="hidden md:flex items-center gap-1 bg-zinc-100/80 dark:bg-zinc-900/80 px-2 py-1 rounded-full text-xs font-medium border border-zinc-200/60 dark:border-zinc-800">
                 <a href="index.html"
-                    class="px-3 py-1 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white rounded-full transition-all">Home</a>
-                <a href="index.html#work"
-                    class="px-3 py-1 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white rounded-full transition-all">Projects</a>
+                    class="px-3 py-1 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white rounded-full transition-all">Home</a>
                 <a href="index.html#about"
-                    class="px-3 py-1 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white rounded-full transition-all">About</a>
+                    class="px-3 py-1 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white rounded-full transition-all">About</a>
+                <a href="index.html#work"
+                    class="px-3 py-1 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white rounded-full transition-all">Work</a>
                 <span
-                    class="px-3 py-1 text-red-600 dark:text-red-400 font-semibold bg-white dark:bg-gray-900 rounded-full shadow-sm">Resume
-                </span>
+                    class="px-3 py-1 text-red-600 dark:text-red-400 font-semibold bg-white dark:bg-zinc-950 rounded-full shadow-sm">Resume</span>
             </nav>
 
             <!-- Right: Action Buttons (Print CV + Theme Toggle + WhatsApp) -->
             <div class="flex items-center gap-2 sm:gap-3">
 
                 <!-- Print CV Button -->
-                <button onclick="handlePrintCV()" id="print-btn" title="Print Standard CV or Save PDF (Ctrl+P / ⌘P)"
+                <button onclick="handlePrintCV()" id="print-btn" type="button"
+                    title="Print Standard CV or Save PDF (Ctrl+P / ⌘P)"
                     class="print-pulse flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold rounded-full shadow-md shadow-red-600/20 transition-all hover:scale-105 active:scale-95 cursor-pointer">
-                    <i class="fas fa-print"></i>
+                    <i class="fas fa-print" aria-hidden="true"></i>
                     <span>Print CV / PDF</span>
                     <span
                         class="hidden lg:inline-block text-[10px] bg-red-800/60 text-red-100 px-1.5 py-0.5 rounded font-mono">⌘P</span>
                 </button>
 
                 <!-- Theme Toggle Button -->
-                <button id="theme-toggle" aria-label="Toggle Theme" title="Toggle Theme"
-                    class="w-9 h-9 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 transition-all">
-                    <i class="fas fa-moon"></i>
+                <button id="theme-toggle" type="button" aria-label="Toggle Theme" title="Toggle Theme"
+                    class="w-9 h-9 rounded-full bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-all">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
 
                 <!-- Direct WhatsApp Contact -->
-                <a href="https://wa.me/923214062327" target="_blank"
+                <a href="https://wa.me/923214062327" target="_blank" rel="noopener noreferrer"
                     class="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm transition-all"
-                    title="WhatsApp Chat">
-                    <i class="fab fa-whatsapp"></i>
+                    aria-label="WhatsApp Chat" title="WhatsApp Chat">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
@@ -244,7 +242,7 @@
                     engineering, and deploying high-concurrency web platforms, SaaS architectures, enterprise resource
                     planning (ERP) systems, warehouse management platforms (WMS), and bespoke e-commerce solutions.
                     Expert in backend design using <strong class="font-semibold text-gray-900 dark:text-white">PHP
-                        (Core, Laravel 8–13, CodeIgniter)</strong> and <strong
+                        (Core, Laravel 8 to 13, CodeIgniter)</strong> and <strong
                         class="font-semibold text-gray-900 dark:text-white">MySQL</strong>, complemented by modern
                     frontend technologies (<strong class="font-semibold text-gray-900 dark:text-white">JavaScript ES6+,
                         Vue.js, Inertia.js, Tailwind CSS, Bootstrap</strong>).
@@ -298,7 +296,7 @@
                         <span class="skill-row-title font-bold text-gray-950 dark:text-white">Databases &amp;
                             Storage:</span>
                         <span class="skill-row-content text-gray-700 dark:text-gray-300">MySQL, PostgreSQL, SQL
-                            Optimization, Schema Architecture, Indexing, Data Migrations, Redis / In-Memory
+                            Optimisation, Schema Architecture, Indexing, Data Migrations, Redis / In-Memory
                             Caching.</span>
                     </div>
 
@@ -347,7 +345,7 @@
                                 Senior Software Engineer &amp; Team Lead
                             </h4>
                             <span class="job-period text-xs font-mono font-bold text-red-600 dark:text-red-400">
-                                March 2019 – Present
+                                March 2019 to Present
                             </span>
                         </div>
                         <div
@@ -375,7 +373,7 @@
                             <li><strong class="text-gray-900 dark:text-white">Logistics &amp; Carrier APIs:</strong>
                                 Built high-concurrency RESTful APIs for shipping carriers (DHL, PostNL), reducing order
                                 dispatch latency and boosting platform operational efficiency by 40%.</li>
-                            <li><strong class="text-gray-900 dark:text-white">Process Optimization:</strong>
+                            <li><strong class="text-gray-900 dark:text-white">Process Optimisation:</strong>
                                 Standardized code reviews, automated CI/CD pipelines, and modular API templates,
                                 reducing integration turnaround times by 30%.</li>
                         </ul>
@@ -388,7 +386,7 @@
                                 Web Application Developer
                             </h4>
                             <span class="job-period text-xs font-mono text-gray-600 dark:text-gray-400">
-                                February 2017 – December 2018
+                                February 2017 to December 2018
                             </span>
                         </div>
                         <div
@@ -405,11 +403,11 @@
                                 cryptographic photo authentication and proof-of-transaction web services for Android and
                                 iOS mobile applications.</li>
                             <li><strong class="text-gray-900 dark:text-white">Healthcare Scheduling Portals:</strong>
-                                Developed 2 specialized healthcare web portals for US client Dr. Senator Saud Anwar,
+                                Developed 2 specialised healthcare web portals for US client Dr. Senator Saud Anwar,
                                 featuring provider roster scheduling and automated patient appointments.</li>
                             <li><strong class="text-gray-900 dark:text-white">Web Applications:</strong> Built an
                                 Instagram-style interactive social platform in Laravel and a high-traffic WordPress Job
-                                Portal with customized administrative workflows.</li>
+                                Portal with customised administrative workflows.</li>
                         </ul>
                     </div>
 
@@ -420,7 +418,7 @@
                                 PHP Developer &amp; SQA Engineer
                             </h4>
                             <span class="job-period text-xs font-mono text-gray-600 dark:text-gray-400">
-                                November 2016 – February 2017
+                                November 2016 to February 2017
                             </span>
                         </div>
                         <div
@@ -444,7 +442,7 @@
                                 PHP Software Development Intern
                             </h4>
                             <span class="job-period text-xs font-mono text-gray-600 dark:text-gray-400">
-                                August 2015 – November 2016
+                                August 2015 to November 2016
                             </span>
                         </div>
                         <div
@@ -528,7 +526,7 @@
                             automated driver dispatching algorithms, and dynamic multi-variable pricing matrices.
                         </p>
                         <ul class="bullet-list text-xs text-gray-600 dark:text-gray-300 list-disc ml-4 space-y-0.5">
-                            <li>Engineered low-latency routing and waypoint optimization algorithms.</li>
+                            <li>Engineered low-latency routing and waypoint optimisation algorithms.</li>
                             <li>Built real-time dispatcher telemetry board handling heavy concurrent traffic.</li>
                         </ul>
                     </div>
@@ -587,7 +585,7 @@
                         </div>
                         <p
                             class="project-desc text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-1">
-                            Hardware POS solution utilizing Raspberry Pi with Blackbox Fiscal Data Module (FDM)
+                            Hardware POS solution utilising Raspberry Pi with Blackbox Fiscal Data Module (FDM)
                             integration ensuring compliance with tax authority requirements and thermal receipt
                             printing.
                         </p>
@@ -607,7 +605,7 @@
                         </div>
                         <p
                             class="project-desc text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-1">
-                            Integrated Square API for products, categories, taxes, inventory synchronization, and secure
+                            Integrated Square API for products, categories, taxes, inventory synchronisation, and secure
                             checkout processing. Managed server migration for enhanced throughput and low response
                             times.
                         </p>
@@ -744,7 +742,7 @@
         </article>
     </main>
 
-    <!-- Interactive Scripts (Theme Toggle & Background Matrix Effect) -->
+    <!-- Interactive Scripts (Theme Toggle) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Theme Toggle Logic
@@ -785,142 +783,6 @@
                         updateToggleIcon(true);
                     }
                 });
-            }
-
-            // Matrix Rain Effect (Screen only)
-            const canvas = document.getElementById('matrix-rain');
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                let width = canvas.width = window.innerWidth;
-                let height = canvas.height = window.innerHeight;
-
-                const chars = '0123456789ABCDEF@#$%&<>?/|{}[]PHP_LARAVEL';
-                const charArray = chars.split('');
-                const fontSize = 14;
-                const columns = width / fontSize;
-
-                const drops = [];
-                for (let i = 0; i < columns; i++) {
-                    drops[i] = 1;
-                }
-
-                function draw() {
-                    ctx.globalCompositeOperation = 'destination-out';
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-                    ctx.fillRect(0, 0, width, height);
-
-                    ctx.globalCompositeOperation = 'source-over';
-                    ctx.fillStyle = '#dc2626';
-                    ctx.font = fontSize + 'px monospace';
-
-                    for (let i = 0; i < drops.length; i++) {
-                        const text = charArray[Math.floor(Math.random() * charArray.length)];
-                        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                        if (drops[i] * fontSize > height && Math.random() > 0.975) {
-                            drops[i] = 0;
-                        }
-                        drops[i]++;
-                    }
-                }
-
-                window.addEventListener('resize', () => {
-                    width = canvas.width = window.innerWidth;
-                    height = canvas.height = window.innerHeight;
-                });
-
-                setInterval(draw, 50);
-            }
-
-            // Code Sprinkles Effect
-            const sprinkleCanvas = document.getElementById('code-sprinkles');
-            if (sprinkleCanvas) {
-                const ctx = sprinkleCanvas.getContext('2d');
-                let width = sprinkleCanvas.width = window.innerWidth;
-                let height = sprinkleCanvas.height = window.innerHeight;
-
-                const symbols = ['<?php', '->', '::', '=>', 'use', 'class', 'public', '$this', 'dd()', 'Route', '@if', '{{ }}', '[]', ';', 'Laravel', 'Docker', 'AWS'];
-                const particles = [];
-                const particleCount = 35;
-
-                class Particle {
-                    constructor() {
-                        this.reset();
-                    }
-
-                    reset() {
-                        this.x = Math.random() * width;
-                        this.y = Math.random() * height;
-                        this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
-                        this.size = Math.random() * 12 + 10;
-                        this.speedX = (Math.random() - 0.5) * 0.4;
-                        this.speedY = (Math.random() - 0.5) * 0.4;
-                        this.opacity = Math.random() * 0.4 + 0.1;
-                        this.fadeSpeed = Math.random() * 0.008 + 0.004;
-                        this.fadingOut = Math.random() > 0.5;
-                        this.color = this.getRandomColor();
-                    }
-
-                    getRandomColor() {
-                        const colors = [
-                            'rgba(220, 38, 38, ',
-                            'rgba(239, 68, 68, ',
-                            'rgba(249, 115, 22, ',
-                            'rgba(148, 163, 184, '
-                        ];
-                        return colors[Math.floor(Math.random() * colors.length)];
-                    }
-
-                    update() {
-                        this.x += this.speedX;
-                        this.y += this.speedY;
-
-                        if (this.fadingOut) {
-                            this.opacity -= this.fadeSpeed;
-                            if (this.opacity <= 0) {
-                                this.opacity = 0;
-                                this.fadingOut = false;
-                                this.reset();
-                            }
-                        } else {
-                            this.opacity += this.fadeSpeed;
-                            if (this.opacity >= 0.5) {
-                                this.fadingOut = true;
-                            }
-                        }
-
-                        if (this.x > width) this.x = 0;
-                        if (this.x < 0) this.x = width;
-                        if (this.y > height) this.y = 0;
-                        if (this.y < 0) this.y = height;
-                    }
-
-                    draw() {
-                        ctx.font = `bold ${this.size}px "JetBrains Mono", monospace`;
-                        ctx.fillStyle = this.color + this.opacity + ')';
-                        ctx.fillText(this.symbol, this.x, this.y);
-                    }
-                }
-
-                for (let i = 0; i < particleCount; i++) {
-                    particles.push(new Particle());
-                }
-
-                function animateSprinkles() {
-                    ctx.clearRect(0, 0, width, height);
-                    particles.forEach(p => {
-                        p.update();
-                        p.draw();
-                    });
-                    requestAnimationFrame(animateSprinkles);
-                }
-
-                window.addEventListener('resize', () => {
-                    width = sprinkleCanvas.width = window.innerWidth;
-                    height = sprinkleCanvas.height = window.innerHeight;
-                });
-
-                animateSprinkles();
             }
         });
     </script>
