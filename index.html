@@ -339,13 +339,13 @@
                     </div>
 
                     <!-- Terminal Content -->
-                    <div class="p-6 font-mono text-sm h-[400px] overflow-hidden relative">
+                    <div id="terminal-body" class="p-6 font-mono text-sm h-[400px] overflow-y-auto relative cursor-text">
                         <!-- Grid Background -->
                         <div
-                            class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:20px_20px]">
+                            class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:20px_20px]">
                         </div>
 
-                        <div class="relative z-10 space-y-6">
+                        <div id="terminal-output" class="relative z-10 space-y-4">
                             <!-- Command 1: Skills -->
                             <div class="flex flex-col gap-2" id="cmd-block-1">
                                 <div class="flex items-center gap-2 text-green-400">
@@ -395,11 +395,17 @@
                                 </div>
                             </div>
 
-                            <!-- Active Line -->
-                            <div id="active-line" class="flex items-center gap-2 text-green-400 mt-4 hidden">
-                                <span class="text-blue-400">➜</span>
-                                <span class="text-cyan-400">~</span>
-                                <span class="animate-pulse">_</span>
+                            <!-- Active Interactive Line -->
+                            <div id="active-line" class="pt-2 hidden">
+                                <p id="terminal-hint" class="text-[11px] text-gray-500 mb-2">Type <span class="text-cyan-400">help</span> or <span class="text-cyan-400">list</span> for commands, <span class="text-cyan-400">clear</span> to reset.</p>
+                                <div class="flex items-center gap-2 text-green-400">
+                                    <span class="text-blue-400">➜</span>
+                                    <span class="text-cyan-400">~</span>
+                                    <input id="terminal-input" type="text" autocomplete="off" spellcheck="false"
+                                        aria-label="Interactive portfolio terminal input"
+                                        placeholder="help"
+                                        class="w-full bg-transparent text-green-400 placeholder-gray-600 focus:outline-none font-mono text-sm caret-green-400">
+                                </div>
                             </div>
                         </div>
                     </div>

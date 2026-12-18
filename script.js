@@ -215,6 +215,190 @@ document.addEventListener('DOMContentLoaded', () => {
         terminalSequence();
     }
 
+    // Interactive Hero Terminal
+    const terminalBody = document.getElementById('terminal-body');
+    const terminalOutput = document.getElementById('terminal-output');
+    const terminalInput = document.getElementById('terminal-input');
+    const activeLine = document.getElementById('active-line');
+
+    if (terminalBody && terminalOutput && terminalInput && activeLine) {
+        const commandHistory = [];
+        let historyIndex = -1;
+
+        const escapeHtml = (str) => str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        const profile = {
+            name: 'M. Nadeem (Muhammad Nadeem)',
+            role: 'Senior Software Engineer & Architect',
+            experience: '8+ years (International SaaS & Enterprise)',
+            email: 'nadeem0199@gmail.com',
+            phone: '+92 321 406 2327',
+            linkedin: 'https://linkedin.com/in/nadeem0199',
+            github: 'https://github.com/nadeem0199',
+            url: 'https://nadeem0199.github.io/',
+            resume: 'resume.html',
+            meeting: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Project+Discussion&details=Discuss+API+design&add=nadeem0199@gmail.com&conferenceDataVersion=1',
+            whatsapp: 'https://wa.me/923214062327'
+        };
+
+        const commandNames = [
+            'help', 'list', 'whoami', 'name', 'about', 'email', 'phone',
+            'whatsapp', 'linkedin', 'github', 'url', 'website', 'meeting',
+            'contact', 'projects', 'skills', 'resume', 'cv', 'ls', 'pwd',
+            'date', 'echo', 'clear'
+        ];
+
+        const commands = {
+            help: () => `
+                <div class="text-xs text-gray-300 space-y-1">
+                    <p class="text-cyan-400 font-semibold">Available commands:</p>
+                    <p><span class="text-green-400">whoami</span>, <span class="text-green-400">name</span>, <span class="text-green-400">about</span> &nbsp; Profile &amp; role</p>
+                    <p><span class="text-green-400">email</span>, <span class="text-green-400">phone</span>, <span class="text-green-400">whatsapp</span> &nbsp; Direct contact</p>
+                    <p><span class="text-green-400">linkedin</span>, <span class="text-green-400">github</span>, <span class="text-green-400">url</span> &nbsp; Links &amp; site</p>
+                    <p><span class="text-green-400">meeting</span>, <span class="text-green-400">contact</span> &nbsp; Book call / all channels</p>
+                    <p><span class="text-green-400">projects</span>, <span class="text-green-400">skills</span>, <span class="text-green-400">resume</span> &nbsp; Portfolio &amp; CV</p>
+                    <p><span class="text-green-400">ls</span>, <span class="text-green-400">pwd</span>, <span class="text-green-400">date</span>, <span class="text-green-400">echo</span>, <span class="text-green-400">clear</span> &nbsp; Basic shell</p>
+                </div>`,
+            list: () => commands.help(),
+            '?': () => commands.help(),
+            whoami: () => `<div class="text-xs text-gray-300"><span class="text-white font-semibold">${profile.name}</span><br>${profile.role} (${profile.experience})</div>`,
+            name: () => `<div class="text-xs text-gray-300">${profile.name}</div>`,
+            about: () => commands.whoami(),
+            email: () => `<div class="text-xs text-gray-300">Email: <a href="mailto:${profile.email}" class="text-cyan-400 underline">${profile.email}</a></div>`,
+            phone: () => `<div class="text-xs text-gray-300">Phone / WhatsApp: <a href="${profile.whatsapp}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">${profile.phone}</a></div>`,
+            whatsapp: () => commands.phone(),
+            linkedin: () => `<div class="text-xs text-gray-300">LinkedIn: <a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">${profile.linkedin}</a></div>`,
+            github: () => `<div class="text-xs text-gray-300">GitHub: <a href="${profile.github}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">${profile.github}</a></div>`,
+            url: () => `<div class="text-xs text-gray-300">Website: <a href="${profile.url}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">${profile.url}</a><br>Resume: <a href="${profile.resume}" class="text-cyan-400 underline">${profile.resume}</a></div>`,
+            website: () => commands.url(),
+            meeting: () => `<div class="text-xs text-gray-300">Book a 30 min call: <a href="${profile.meeting}" target="_blank" rel="noopener noreferrer" class="text-green-400 underline">Open Google Calendar</a></div>`,
+            contact: () => `
+                <div class="text-xs text-gray-300 space-y-1">
+                    <p>Email: <a href="mailto:${profile.email}" class="text-cyan-400 underline">${profile.email}</a></p>
+                    <p>Phone: <a href="${profile.whatsapp}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">${profile.phone}</a></p>
+                    <p>LinkedIn: <a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">${profile.linkedin}</a></p>
+                    <p>GitHub: <a href="${profile.github}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">${profile.github}</a></p>
+                    <p>Meeting: <a href="${profile.meeting}" target="_blank" rel="noopener noreferrer" class="text-green-400 underline">Schedule on Google Calendar</a></p>
+                </div>`,
+            projects: () => `
+                <div class="text-xs text-gray-300 space-y-1">
+                    <p><span class="text-yellow-400">01</span> Auction Platform (Laravel 13, Inertia.js, Vue.js, Stripe, PayPal)</p>
+                    <p><span class="text-yellow-400">02</span> <a href="https://moveflex.nl/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">Moveflex.nl</a> (Laravel, Google Maps, Real-time)</p>
+                    <p><span class="text-yellow-400">03</span> Bol.com Investor Dashboard (Vue.js, Laravel, Selenium)</p>
+                    <p><span class="text-yellow-400">04</span> Brincr WMS (CodeIgniter, MySQL, REST APIs)</p>
+                    <p><span class="text-yellow-400">05</span> Inbox Storage (Laravel, Vue.js, Booking Engine)</p>
+                </div>`,
+            skills: () => `
+                <div class="text-xs text-gray-300 space-y-1">
+                    <p><span class="text-purple-400">Backend:</span> PHP, Laravel 13, CodeIgniter, Python, Node.js</p>
+                    <p><span class="text-purple-400">Frontend:</span> Vue.js, Inertia.js, Livewire, Tailwind CSS</p>
+                    <p><span class="text-purple-400">Cloud &amp; Data:</span> AWS, Docker, MySQL, Redis, Stripe, PayPal</p>
+                </div>`,
+            resume: () => `<div class="text-xs text-gray-300">Open CV: <a href="${profile.resume}" class="text-cyan-400 underline">resume.html</a></div>`,
+            cv: () => commands.resume(),
+            ls: () => `<div class="text-xs text-cyan-400">skills.json &nbsp; projects.md &nbsp; contact.txt &nbsp; resume.html</div>`,
+            pwd: () => `<div class="text-xs text-gray-300">/home/nadeem/portfolio</div>`,
+            date: () => `<div class="text-xs text-gray-300">${escapeHtml(new Date().toString())}</div>`
+        };
+
+        const appendEntry = (cmdText, resultHtml) => {
+            const entry = document.createElement('div');
+            entry.className = 'flex flex-col gap-1.5';
+            entry.innerHTML = `
+                <div class="flex items-center gap-2 text-green-400">
+                    <span class="text-blue-400">➜</span>
+                    <span class="text-cyan-400">~</span>
+                    <span>${escapeHtml(cmdText)}</span>
+                </div>
+                ${resultHtml}
+            `;
+            terminalOutput.insertBefore(entry, activeLine);
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        };
+
+        const clearTerminal = () => {
+            Array.from(terminalOutput.children).forEach(child => {
+                if (child !== activeLine) {
+                    child.remove();
+                }
+            });
+            const notice = document.createElement('div');
+            notice.className = 'text-xs text-gray-400';
+            notice.innerHTML = 'Terminal cleared. Type <span class="text-cyan-400">help</span> or <span class="text-cyan-400">list</span> to see available commands.';
+            terminalOutput.insertBefore(notice, activeLine);
+            terminalBody.scrollTop = 0;
+        };
+
+        terminalBody.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'A') {
+                terminalInput.focus();
+            }
+        });
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const raw = terminalInput.value.trim();
+                terminalInput.value = '';
+                if (!raw) return;
+
+                commandHistory.push(raw);
+                historyIndex = commandHistory.length;
+
+                const lower = raw.toLowerCase();
+                if (lower === 'clear' || lower === 'cls') {
+                    clearTerminal();
+                    return;
+                }
+
+                if (lower === 'cat skills.json') {
+                    appendEntry(raw, commands.skills());
+                    return;
+                }
+
+                if (lower.startsWith('echo ')) {
+                    appendEntry(raw, `<div class="text-xs text-gray-300">${escapeHtml(raw.slice(5))}</div>`);
+                    return;
+                }
+
+                const cmdKey = lower.split(/\s+/)[0];
+                if (commands[cmdKey]) {
+                    appendEntry(raw, commands[cmdKey]());
+                } else {
+                    appendEntry(raw, `<div class="text-xs text-red-400">Command not found: ${escapeHtml(cmdKey)}. Type <span class="text-cyan-400">help</span> or <span class="text-cyan-400">list</span>.</div>`);
+                }
+            } else if (e.key === 'ArrowUp') {
+                if (historyIndex > 0) {
+                    e.preventDefault();
+                    historyIndex -= 1;
+                    terminalInput.value = commandHistory[historyIndex];
+                }
+            } else if (e.key === 'ArrowDown') {
+                if (historyIndex < commandHistory.length - 1) {
+                    e.preventDefault();
+                    historyIndex += 1;
+                    terminalInput.value = commandHistory[historyIndex];
+                } else {
+                    historyIndex = commandHistory.length;
+                    terminalInput.value = '';
+                }
+            } else if (e.key === 'Tab') {
+                const current = terminalInput.value.trim().toLowerCase();
+                if (current) {
+                    const match = commandNames.find(name => name.startsWith(current));
+                    if (match) {
+                        e.preventDefault();
+                        terminalInput.value = match;
+                    }
+                }
+            }
+        });
+    }
+
     // Project Screenshot Lightbox (<dialog>)
     const lightbox = document.getElementById('project-lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
